@@ -1,832 +1,287 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fusion Business & Print Solutions | Unified Consulting & Trade Ecosystem</title>
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MVXWTHS7PM"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-MVXWTHS7PM');
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy: #0F2B48;
-            --navy-deep: #071728;
-            --navy-light: #16365c;
-            --gold: #C5A059;
-            --gold-hover: #b08d48;
-            --gold-light: rgba(197, 160, 89, 0.12);
-            --paper: #F8F6F0;
-            --card-bg: #FFFFFF;
-            --dark: #0F172A;
-            --gray-text: #64748B;
-            --border: #E2E8F0;
-            --white: #FFFFFF;
-            --success: #10B981;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif, -apple-system, BlinkMacSystemFont;
-            color: var(--dark);
-            background-color: var(--paper);
-            line-height: 1.65;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* Glassmorphic Sticky Header */
-        header {
-            background-color: rgba(15, 43, 72, 0.95);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            color: var(--white);
-            padding: 1.1rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 2px solid rgba(197, 160, 89, 0.4);
-            box-shadow: 0 10px 30px rgba(7, 23, 40, 0.25);
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo-group {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            text-decoration: none;
-            color: var(--white);
-        }
-
-        .logo-box {
-            width: 44px;
-            height: 44px;
-            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
-            border: 2px solid var(--gold);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 1.25rem;
-            color: var(--gold);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
-
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .logo-title {
-            font-size: 1.15rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            line-height: 1.1;
-        }
-
-        .logo-subtitle {
-            font-size: 0.6rem;
-            color: var(--gold);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-weight: 700;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        nav a {
-            color: #cbd5e1;
-            text-decoration: none;
-            font-size: 0.925rem;
-            font-weight: 600;
-            transition: color 0.2s ease;
-        }
-
-        nav a:hover {
-            color: var(--gold);
-        }
-
-        .btn-gold {
-            background: linear-gradient(135deg, var(--gold) 0%, #d4b26f 100%);
-            color: var(--navy-deep);
-            padding: 0.75rem 1.6rem;
-            border-radius: 8px;
-            font-weight: 800;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-gold:hover {
-            background: linear-gradient(135deg, var(--gold-hover) 0%, var(--gold) 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(197, 160, 89, 0.4);
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 130px 0 110px;
-            text-align: center;
-            background: radial-gradient(circle at 50% 20%, var(--navy-light) 0%, var(--navy-deep) 100%);
-            color: var(--white);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--gold-light);
-            color: var(--gold);
-            border: 1px solid rgba(197, 160, 89, 0.3);
-            padding: 0.5rem 1.25rem;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-        }
-
-        .hero h1 {
-            font-size: 3.75rem;
-            font-weight: 900;
-            max-width: 950px;
-            margin: 0 auto 24px;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(135deg, #f3e5ab 0%, var(--gold) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: #94a3b8;
-            max-width: 760px;
-            margin: 0 auto 40px;
-            font-weight: 400;
-            line-height: 1.6;
-        }
-
-        /* Sections General */
-        section {
-            padding: 100px 0;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 70px;
-        }
-
-        .section-header h2 {
-            font-size: 2.75rem;
-            color: var(--navy);
-            font-weight: 900;
-            margin-bottom: 16px;
-            letter-spacing: -0.02em;
-        }
-
-        .section-header p {
-            color: var(--gray-text);
-            font-size: 1.15rem;
-            max-width: 680px;
-            margin: 0 auto;
-        }
-
-        /* Ecosystem Portal Cards */
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 35px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 50px 40px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 10px 30px rgba(15, 43, 72, 0.04);
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 4px;
-            background: var(--navy);
-            border-top-left-radius: 20px;
-            border-top-right-radius: 20px;
-            transition: background 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 25px 50px rgba(15, 43, 72, 0.12);
-            border-color: var(--gold);
-        }
-
-        .card:hover::before {
-            background: var(--gold);
-        }
-
-        .card-icon-box {
-            width: 60px;
-            height: 60px;
-            background: var(--paper);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            color: var(--navy);
-            margin-bottom: 25px;
-            font-weight: 800;
-        }
-
-        .card h3 {
-            font-size: 1.75rem;
-            color: var(--navy);
-            margin-bottom: 15px;
-            font-weight: 800;
-        }
-
-        .card p {
-            color: var(--gray-text);
-            font-size: 1.025rem;
-            margin-bottom: 35px;
-            line-height: 1.65;
-        }
-
-        .card-link {
-            font-weight: 800;
-            color: var(--navy);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.05rem;
-            transition: color 0.2s ease, gap 0.2s ease;
-        }
-
-        .card-link:hover {
-            color: var(--gold);
-            gap: 14px;
-        }
-
-        /* 6-Stage Lifecycle Framework */
-        .lifecycle-section {
-            background-color: var(--white);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .lifecycle-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-            gap: 30px;
-        }
-
-        .lifecycle-step {
-            background: var(--paper);
-            padding: 40px;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-            transition: all 0.3s ease;
-        }
-
-        .lifecycle-step:hover {
-            border-color: var(--gold);
-            background: var(--white);
-            box-shadow: 0 15px 35px rgba(15, 43, 72, 0.08);
-            transform: translateY(-4px);
-        }
-
-        .step-num {
-            font-size: 2.5rem;
-            font-weight: 900;
-            color: var(--gold);
-            margin-bottom: 15px;
-            line-height: 1;
-        }
-
-        .lifecycle-step h4 {
-            color: var(--navy);
-            font-size: 1.3rem;
-            margin-bottom: 12px;
-            font-weight: 800;
-        }
-
-        .lifecycle-step p {
-            color: var(--gray-text);
-            font-size: 1rem;
-            line-height: 1.6;
-        }
-
-        /* Interactive Checklist Widget Section */
-        .checklist-section {
-            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
-            color: var(--white);
-            padding: 100px 0;
-            position: relative;
-        }
-
-        .checklist-container {
-            max-width: 850px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 2px solid rgba(197, 160, 89, 0.3);
-            border-radius: 24px;
-            padding: 50px;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
-        }
-
-        .checklist-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 35px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .checklist-items {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .check-item {
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 20px 24px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .check-item:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: var(--gold);
-        }
-
-        .check-item.checked {
-            background: rgba(16, 185, 129, 0.15);
-            border-color: var(--success);
-        }
-
-        .check-box {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            border: 2px solid rgba(255,255,255,0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 0.9rem;
-            color: transparent;
-            transition: all 0.2s ease;
-        }
-
-        .check-item.checked .check-box {
-            background: var(--success);
-            border-color: var(--success);
-            color: white;
-        }
-
-        /* CRM Workflow Integration Section */
-        .crm-section {
-            background-color: var(--paper);
-            padding: 100px 0;
-        }
-
-        .crm-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 30px;
-        }
-
-        .crm-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 10px 30px rgba(15, 43, 72, 0.03);
-        }
-
-        .crm-card h4 {
-            color: var(--navy);
-            font-size: 1.35rem;
-            font-weight: 800;
-            margin-bottom: 15px;
-        }
-
-        .crm-card p {
-            color: var(--gray-text);
-            font-size: 1.025rem;
-            line-height: 1.65;
-        }
-
-        /* Conversion Banner */
-        .intake-banner {
-            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
-            color: var(--white);
-            border-radius: 24px;
-            padding: 80px 60px;
-            text-align: center;
-            margin: 60px 0;
-            border: 2px solid rgba(197, 160, 89, 0.4);
-            box-shadow: 0 25px 60px rgba(7, 23, 40, 0.3);
-        }
-
-        .intake-banner h3 {
-            font-size: 2.75rem;
-            margin-bottom: 20px;
-            font-weight: 900;
-        }
-
-        .intake-banner p {
-            color: #cbd5e1;
-            max-width: 720px;
-            margin: 0 auto 40px;
-            font-size: 1.2rem;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--navy-deep);
-            color: var(--white);
-            padding: 80px 0 40px;
-            border-top: 4px solid var(--gold);
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 60px;
-            margin-bottom: 60px;
-        }
-
-        .footer-col p {
-            color: #94a3b8;
-            font-size: 1rem;
-            margin-top: 20px;
-            max-width: 400px;
-            line-height: 1.7;
-        }
-
-        .footer-col h4 {
-            color: var(--gold);
-            font-size: 1.1rem;
-            margin-bottom: 25px;
-            font-weight: 800;
-        }
-
-        .footer-col ul {
-            list-style: none;
-        }
-
-        .footer-col ul li {
-            margin-bottom: 12px;
-        }
-
-        .footer-col ul li a {
-            color: #cbd5e1;
-            text-decoration: none;
-            font-size: 1rem;
-            transition: color 0.2s ease;
-        }
-
-        .footer-col ul li a:hover {
-            color: var(--gold);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 35px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: #94a3b8;
-            font-size: 0.95rem;
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.75rem; }
-            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
-            nav ul { display: none; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fusion Biz & Print Solutions helps businesses plan, launch, and grow with consulting, digital workspace setup, marketing, and commercial print.">
+  <title>Fusion Biz &amp; Print Solutions | Business Consulting &amp; Commercial Print</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #0f2b48;
+      --deep-navy: #071728;
+      --gold: #c5a059;
+      --paper: #f8f6f0;
+      --white: #fff;
+      --muted: #455669;
+      --border: #ddd8cb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--navy);
+      font: 1rem/1.6 Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 4px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 .65rem;
+      line-height: 1.15;
+    }
+
+    h1 { font-size: clamp(2.5rem, 6vw, 4.8rem); }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); }
+    h3 { font-size: 1.25rem; }
+    p { margin: 0 0 1rem; }
+
+    .wrap {
+      width: min(70rem, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .site-header, .site-footer {
+      background: var(--deep-navy);
+      color: var(--white);
+    }
+
+    .header-row, .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem 2rem;
+      padding-block: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .monogram {
+      display: grid;
+      place-items: center;
+      min-width: 2.6rem;
+      height: 2.6rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem 1.15rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    nav a {
+      display: inline-block;
+      padding-block: .35rem;
+      text-decoration: none;
+    }
+
+    nav a:hover, nav a[aria-current="page"] { text-decoration: underline; }
+
+    .hero {
+      padding-block: clamp(4rem, 10vw, 8rem);
+      background: linear-gradient(115deg, var(--deep-navy), var(--navy));
+      color: var(--white);
+    }
+
+    .hero h1 { max-width: 17ch; }
+    .hero p { max-width: 58ch; font-size: 1.125rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+
+    .button {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--deep-navy);
+      border-radius: .35rem;
+      padding: .75rem 1.15rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .button:hover { background: #d5b679; }
+
+    .section { padding-block: clamp(2.75rem, 7vw, 5rem); }
+    .section-white { background: var(--white); }
+    .intro { max-width: 65ch; color: var(--muted); }
+    .card p { color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      padding: 1.35rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: .5rem;
+    }
+
+    .portal-card { border-top: .25rem solid var(--gold); }
+    .portal-card a { font-weight: 750; }
+
+    .stages {
+      list-style-position: inside;
+      padding: 0;
+    }
+
+    .stages li::marker { font-weight: 800; }
+    .stages h3 { display: inline; }
+    .stages p { margin: .5rem 0 0; }
+
+    .intake {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .intake p { max-width: 65ch; }
+    .footer-row p { margin: 0; }
+
+    .skip-link {
+      position: absolute;
+      top: .5rem;
+      left: .5rem;
+      transform: translateY(-200%);
+      padding: .5rem 1rem;
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .skip-link:focus { transform: none; }
+  </style>
 </head>
+
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Header Navigation -->
-    <header>
-        <div class="container nav-container">
-            <a href="https://fusionbizprint.com" class="logo-group">
-                <div class="logo-box">FB</div>
-                <div class="logo-text">
-                    <span class="logo-title">FUSION BIZ</span>
-                    <span class="logo-subtitle">& PRINT SOLUTIONS</span>
-                </div>
-            </a>
-            <nav>
-                <ul>
-                    <li><a href="https://fusionbizprint.com">Main Hub</a></li>
-                    <li><a href="https://realtorhub.fusionbizprint.com">Realtor Hub</a></li>
-                    <li><a href="https://print.fusionbizprint.com">Print Portal</a></li>
-                    <li><a href="mailto:orders@fusionbizprint.com" class="btn-gold">Client Support &rarr;</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/">
+        <span class="monogram" aria-hidden="true">FB</span>
+        <span>Fusion Biz &amp; Print Solutions</span>
+      </a>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-badge">Executive Agency Ecosystem</div>
-            <h1>Establish & Scale Your Legacy With a <span>Unified Partner</span></h1>
-            <p>From foundational strategy and legal registration to automated CRM pipelines (HubSpot/Monday.com) and pre-flight verified physical print execution.</p>
-            <div style="display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap;">
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfNMx6S3-gS0kwpqE2OK5X-Q28n9DKus-bLWdxDj1xRL701wA/viewform?usp=dialog" class="btn-gold" style="padding: 1rem 2.75rem; font-size: 1.125rem;">Request a Consultation &rarr;</a>
-            </div>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="/" aria-current="page">Main Hub</a></li>
+          <li><a href="https://realtorhub.fusionbizprint.com/">Realtor Hub</a></li>
+          <li><a href="https://print.fusionbizprint.com/">Print Portal</a></li>
+          <li><a href="#consultation">Client Intake</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title">Build and grow your business with Fusion</h1>
+        <p>Get help with business planning, digital setup, marketing, and commercial print, whether you’re launching or expanding.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSfNMx6S3-gS0kwpqE2OK5X-Q28n9DKus-bLWdxDj1xRL701wA/viewform?usp=dialog">Request a Consultation</a>
+          <a href="#services">Explore Services</a>
         </div>
+      </div>
     </section>
 
-    <!-- Core Portals & Ecosystem -->
-    <section>
-        <div class="container">
-            <div class="section-header">
-                <h2>Specialized Enterprise Ecosystems</h2>
-                <p>Navigate directly to our dedicated vertical portals built for high-performance execution.</p>
-            </div>
-            
-            <div class="grid-3">
-                <div class="card">
-                    <div>
-                        <div class="card-icon-box">01</div>
-                        <h3>Main Consulting Hub</h3>
-                        <p>Comprehensive strategy from corporate registration and cloud workspace setup (Google/Gemini) to custom CRM pipeline automation and growth advisory.</p>
-                    </div>
-                    <a href="mailto:orders@fusionbizprint.com?subject=General%20Consulting%20Inquiry" class="card-link">Inquire on Strategy &rarr;</a>
-                </div>
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <h2 id="services-title">Services</h2>
 
-                <div class="card">
-                    <div>
-                        <div class="card-icon-box">02</div>
-                        <h3>Realtor Hub</h3>
-                        <p>Industry-tailored marketing collateral designed specifically for real estate professionals—featuring custom sign bundles, property feature sheets, and open-house packages.</p>
-                    </div>
-                    <a href="https://realtorhub.fusionbizprint.com" class="card-link">Enter Realtor Portal &rarr;</a>
-                </div>
+        <div class="grid">
+          <article class="card portal-card">
+            <h3>Business Consulting</h3>
+            <p>Plan your launch, set up your digital workspace, or improve how you manage leads and projects.</p>
+            <a href="#lifecycle">View the business lifecycle</a>
+          </article>
 
-                <div class="card">
-                    <div>
-                        <div class="card-icon-box">03</div>
-                        <h3>Commercial Print Portal</h3>
-                        <p>High-volume trade print fulfillment for everyday business operations. Premium soft-touch business cards, marketing flyers, large-format vinyl banners, and custom packaging.</p>
-                    </div>
-                    <a href="https://print.fusionbizprint.com" class="card-link">Enter Print Portal &rarr;</a>
-                </div>
-            </div>
+          <article class="card portal-card">
+            <h3>Realtor Hub</h3>
+            <p>Find signage kits, business cards, and marketing materials for real estate agents and brokerages.</p>
+            <a href="https://realtorhub.fusionbizprint.com/">Explore Realtor kits</a>
+          </article>
+
+          <article class="card portal-card">
+            <h3>Commercial Print Portal</h3>
+            <p>Request a quote for stationery, flyers, large-format signage, displays, or packaging.</p>
+            <a href="https://print.fusionbizprint.com/">Explore commercial print</a>
+          </article>
         </div>
+      </div>
     </section>
 
-    <!-- 6-Stage Business Lifecycle Framework -->
-    <section class="lifecycle-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>The 6-Stage Business Lifecycle Framework</h2>
-                <p>A systematic roadmap guiding your venture from initial concept to high-volume market dominance.</p>
-            </div>
+    <section class="section section-white" id="lifecycle" aria-labelledby="lifecycle-title">
+      <div class="wrap">
+        <h2 id="lifecycle-title">The 6-Stage Business Lifecycle</h2>
+        <p class="intro">Start with the stage that fits your business today.</p>
 
-            <div class="lifecycle-grid">
-                <div class="lifecycle-step">
-                    <div class="step-num">01</div>
-                    <h4>Strategy & Foundation</h4>
-                    <p>Business plan validation, legal structure setup, and brand identity definition.</p>
-                </div>
-                <div class="lifecycle-step">
-                    <div class="step-num">02</div>
-                    <h4>Digital Infrastructure</h4>
-                    <p>Google Workspace setup, custom domain provisioning, and professional email configuration.</p>
-                </div>
-                <div class="lifecycle-step">
-                    <div class="step-num">03</div>
-                    <h4>CRM & Workflow Automation</h4>
-                    <p>CRM pipeline setup, lead qualification, and scheduling workflow design.</p>
-                </div>
-                <div class="lifecycle-step">
-                    <div class="step-num">04</div>
-                    <h4>Physical Print & Branding</h4>
-                    <p>Pre-flight verified commercial print collateral, business cards, signage, and packaging.</p>
-                </div>
-                <div class="lifecycle-step">
-                    <div class="step-num">05</div>
-                    <h4>Omnichannel Marketing</h4>
-                    <p>Targeted digital campaigns, social asset templates, and localized realtor lead generation.</p>
-                </div>
-                <div class="lifecycle-step">
-                    <div class="step-num">06</div>
-                    <h4>Scale & Optimization</h4>
-                    <p>Advanced analytics integration (GA4), volume wholesale broker pricing, and ongoing growth advisory.</p>
-                </div>
-            </div>
-        </div>
+        <ol class="grid stages">
+          <li class="card">
+            <h3>Strategy &amp; Foundation</h3>
+            <p>Validate your business plan, assess opportunities and risks, and plan registration and brand identity.</p>
+          </li>
+          <li class="card">
+            <h3>Digital Infrastructure</h3>
+            <p>Set up your domain, business email, social handles, and Google Business Profile.</p>
+          </li>
+          <li class="card">
+            <h3>Google Workspace &amp; AI Integration</h3>
+            <p>Organize files in Google Drive and set up shared work in Docs and Sheets. Explore research workflows with Gemini and NotebookLM.</p>
+          </li>
+          <li class="card">
+            <h3>Marketing Strategy &amp; Implementation</h3>
+            <p>Launch your web presence and plan the digital and printed materials you need to reach customers.</p>
+          </li>
+          <li class="card">
+            <h3>Ongoing Growth &amp; CRM Automation</h3>
+            <p>Plan lead tracking in HubSpot and project workflows in Monday.com.</p>
+          </li>
+          <li class="card">
+            <h3>E-Commerce &amp; Scale</h3>
+            <p>Plan a Shopify storefront, define fulfillment requirements, and measure performance with GA4.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <!-- Interactive Pre-Flight Checklist Widget -->
-    <section class="checklist-section">
-        <div class="container">
-            <div class="checklist-container">
-                <div class="checklist-header">
-                    <div>
-                        <span style="color: var(--gold); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">Quality Assurance Inspector</span>
-                        <h3 style="font-size: 2rem; font-weight: 900; margin-top: 5px;">Interactive Print Order Spec Checklist</h3>
-                    </div>
-                    <div style="text-align: right;">
-                        <span id="progress-text" style="font-size: 1.5rem; font-weight: 900; color: var(--gold);">0%</span>
-                        <p style="font-size: 0.8rem; color: #94a3b8;">Verified Specifications</p>
-                    </div>
-                </div>
-
-                <div class="checklist-items" id="interactive-checklist">
-                    <div class="check-item" onclick="toggleCheck(this)">
-                        <div>
-                            <span style="font-size: 0.7rem; font-weight: 800; color: var(--gold); text-transform: uppercase;">Artwork Preparation</span>
-                            <p style="font-weight: 700; font-size: 1.05rem; margin-top: 2px;">High-resolution PDF provided (300 DPI minimum)</p>
-                        </div>
-                        <div class="check-box">✓</div>
-                    </div>
-                    <div class="check-item" onclick="toggleCheck(this)">
-                        <div>
-                            <span style="font-size: 0.7rem; font-weight: 800; color: var(--gold); text-transform: uppercase;">Artwork Preparation</span>
-                            <p style="font-weight: 700; font-size: 1.05rem; margin-top: 2px;">0.125 inch bleed added to edge bounds</p>
-                        </div>
-                        <div class="check-box">✓</div>
-                    </div>
-                    <div class="check-item" onclick="toggleCheck(this)">
-                        <div>
-                            <span style="font-size: 0.7rem; font-weight: 800; color: var(--gold); text-transform: uppercase;">Artwork Preparation</span>
-                            <p style="font-weight: 700; font-size: 1.05rem; margin-top: 2px;">Color mode set to CMYK (not RGB)</p>
-                        </div>
-                        <div class="check-box">✓</div>
-                    </div>
-                    <div class="check-item" onclick="toggleCheck(this)">
-                        <div>
-                            <span style="font-size: 0.7rem; font-weight: 800; color: var(--gold); text-transform: uppercase;">Print Specifications</span>
-                            <p style="font-weight: 700; font-size: 1.05rem; margin-top: 2px;">Paper stock & weight specified (e.g. 16pt, 100lb Gloss)</p>
-                        </div>
-                        <div class="check-box">✓</div>
-                    </div>
-                    <div class="check-item" onclick="toggleCheck(this)">
-                        <div>
-                            <span style="font-size: 0.7rem; font-weight: 800; color: var(--gold); text-transform: uppercase;">Print Specifications</span>
-                            <p style="font-weight: 700; font-size: 1.05rem; margin-top: 2px;">Finish selected (Velvet Soft-Touch, Matte, Gloss, Spot UV)</p>
-                        </div>
-                        <div class="check-box">✓</div>
-                    </div>
-                    <div class="check-item" onclick="toggleCheck(this)">
-                        <div>
-                            <span style="font-size: 0.7rem; font-weight: 800; color: var(--gold); text-transform: uppercase;">Print Specifications</span>
-                            <p style="font-weight: 700; font-size: 1.05rem; margin-top: 2px;">Quantity & shipping destination provided</p>
-                        </div>
-                        <div class="check-box">✓</div>
-                    </div>
-                </div>
-            </div>
+    <section class="section intake" id="consultation" aria-labelledby="consultation-title">
+      <div class="wrap">
+        <h2 id="consultation-title">Request a consultation</h2>
+        <p>Tell us where your business stands, what you want to accomplish, and what’s getting in the way. We’ll follow up to arrange a strategy call.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSfNMx6S3-gS0kwpqE2OK5X-Q28n9DKus-bLWdxDj1xRL701wA/viewform?usp=dialog">Open the Intake Form</a>
+          <a href="mailto:orders@fusionbizprint.com?subject=Consultation%20Request&amp;body=Name%20and%20business%3A%0D%0ACurrent%20business%20stage%3A%0D%0ABiggest%20challenge%3A%0D%0AConsultation%20goal%3A%0D%0APreferred%20times%20and%20time%20zone%3A">Request by email</a>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Automated CRM & Intake Infrastructure -->
-    <section class="crm-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Client Intake & Project Coordination</h2>
-                <p>Tell us about your business stage, goals, and biggest challenge so we can prepare for your consultation.</p>
-            </div>
-
-            <div class="crm-grid">
-                <div class="crm-card">
-                    <h4>Consultation Requests</h4>
-                    <p>Complete the consultation form and we’ll follow up to arrange a strategy call. If you have trouble opening it, <a href="mailto:orders@fusionbizprint.com?subject=Consultation%20Inquiry&amp;body=Hi%20Fusion%20Biz%20%26%20Print%20Solutions%2C%0D%0A%0D%0AI'd%20like%20to%20request%20a%20consultation.%0D%0A%0D%0AName%20and%20business%3A%0D%0ACurrent%20stage%20of%20your%20business%3A%0D%0ABiggest%20challenge%3A%0D%0AGoal%20for%20the%20consultation%3A%0D%0APreferred%20times%20and%20time%20zone%3A%0D%0A%0D%0AThank%20you!">request a consultation by email</a>.</p>
-                </div>
-                <div class="crm-card">
-                    <h4>CRM & Project Automation</h4>
-                    <p>We help businesses plan CRM pipelines and project tracking with HubSpot and Monday.com.</p>
-                </div>
-                <div class="crm-card">
-                    <h4>Pre-Flight Print Standards</h4>
-                    <p>Mandatory 300 DPI checks, CMYK conversion validation, and 0.125" bleed margins across all trade print operations.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Booking & Intake CTA Banner -->
-    <section style="background-color: var(--paper); padding: 60px 0;">
-        <div class="container">
-            <div class="intake-banner">
-                <h3>Ready to Accelerate Your Enterprise?</h3>
-                <p>Connect with our executive consulting team to map out your digital infrastructure, CRM workflows, and trade print fulfillment.</p>
-                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                    <a href="mailto:orders@fusionbizprint.com?subject=Enterprise%20Strategy%20Inquiry" class="btn-gold" style="padding: 1.1rem 2.75rem; font-size: 1.125rem;">Request Strategic Review &rarr;</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <div class="logo-group" style="margin-bottom: 15px;">
-                        <div class="logo-box">FB</div>
-                        <div class="logo-text">
-                            <span class="logo-title">FUSION BIZ</span>
-                            <span class="logo-subtitle">& PRINT SOLUTIONS</span>
-                        </div>
-                    </div>
-                    <p>Your single partner for business strategy, trusted partner integrations, and physical print execution. Let's build something amazing together.</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Portals & Links</h4>
-                    <ul>
-                        <li><a href="https://fusionbizprint.com">Main Hub</a></li>
-                        <li><a href="https://realtorhub.fusionbizprint.com">Realtor Hub</a></li>
-                        <li><a href="https://print.fusionbizprint.com">Print Portal</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Contact & Inquiries</h4>
-                    <ul>
-                        <li><a href="mailto:orders@fusionbizprint.com">General Support</a></li>
-                        <li><a href="mailto:orders@fusionbizprint.com?subject=Corporate%20Account%20Setup">Corporate Accounts</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Fusion Business & Print Solutions. All Rights Reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        function toggleCheck(el) {
-            el.classList.toggle('checked');
-            const items = document.querySelectorAll('.check-item');
-            const checkedItems = document.querySelectorAll('.check-item.checked');
-            const percent = Math.round((checkedItems.length / items.length) * 100);
-            document.getElementById('progress-text').innerText = percent + '%';
-        }
-    </script>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>&copy; 2026 Fusion Biz &amp; Print Solutions</p>
+      <a href="mailto:orders@fusionbizprint.com">orders@fusionbizprint.com</a>
+    </div>
+  </footer>
 </body>
 </html>
