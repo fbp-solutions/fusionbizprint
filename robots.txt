@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fusionbizprint.com/sitemap.xml
